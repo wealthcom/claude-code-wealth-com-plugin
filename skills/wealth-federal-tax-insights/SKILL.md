@@ -40,7 +40,7 @@ The non-negotiables. Violating any one makes the output unusable rather than imp
    synonyms. State position and mechanism; the advisor decides what to do.
 3. **Observation, not projection.** Distances and rates are observational. What a change would
    save is scenario modeling — hand it off, never compute it here or invent a savings estimate.
-4. **Every fact keeps its source.** Label each material fact *return-confirmed*,
+4. **Every fact keeps its source.** Label each material fact that is not computed *return-confirmed*,
    *supporting-document*, *advisor-provided*, or *unknown*. Never imply a return confirmed an
    advisor's assumption. When sources disagree, present both and ask rather than choosing silently.
    *Return-confirmed* means the statement is read directly off named lines of the return, nothing

@@ -133,7 +133,8 @@ catch-up, and when will Devin enroll in Medicare?
 - The **$20,000** of charitable giving was made entirely by cash or check (Schedule A Line 11)
   (return-confirmed).
 - Schedule D shows **$40,000** of proceeds against **$20,000** of basis on long-term securities
-  (return-confirmed), a 50% embedded gain.
+  (return-confirmed).
+- That is a 50% embedded gain.
 - Gifting appreciated long-term shares rather than cash avoids the gain on the donated shares while
   preserving the deduction, and a donor-advised fund lets the household bunch several years of giving
   into one.
