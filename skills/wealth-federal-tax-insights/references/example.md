@@ -38,7 +38,7 @@
 - Both Schedule Cs report **$0** on the pension and profit-sharing line (Line 19), and Schedule 1
   Line 16 (SEP, SIMPLE, and qualified plans) is **$0** (return-confirmed).
 - Combined net self-employment profit is **$408,200** — Devin's food business at $178,200 and
-  Priya's consulting at $230,000 (return-confirmed).
+  Priya's consulting at $230,000.
 - At ages 63 and 61, an age-weighted defined-benefit or cash-balance design can shelter well beyond
   SEP or solo-401(k) limits, and the deferral also lowers taxable income toward the 199A threshold
   below.
@@ -58,7 +58,7 @@ once the employee and cash-flow facts are confirmed — a scenario-modeling hand
 
 **Why this surfaced.**
 
-- Self-employment tax totals **$53,174** — Devin $25,178, Priya $27,996 (return-confirmed).
+- Self-employment tax totals **$53,174** — Devin $25,178, Priya $27,996.
 - Devin's food-business SE base of **$164,568** sits below the $176,100 Social Security wage base, so
   an S-corp election there could reach both the 12.4% Social Security and the Medicare portions on
   earnings above reasonable compensation.
@@ -78,12 +78,12 @@ payroll cost against SE-tax savings and the QBI effect.
 **Why this surfaced.**
 
 - Taxable income before the QBI deduction is **$395,243** — $643 over the $394,600
-  married-filing-jointly threshold (return-confirmed).
+  married-filing-jointly threshold.
 - Priya's Management Consulting is a specified service business with $0 of W-2 wages; Devin's food
-  business is non-SSTB, also with $0 of W-2 wages (return-confirmed; SSTB status read from the
+  business is non-SSTB, also with $0 of W-2 wages (SSTB status read from the
   "Management Consulting" description on Priya's Schedule C).
 - The **$74,449** QBI deduction is held down by the taxable-income limitation rather than by the wage
-  or SSTB tests (return-confirmed).
+  or SSTB tests.
 - As income climbs into the $394,600–$494,600 phase-out range, Priya's SSTB deduction disappears and
   Devin's becomes wage-limited; a retirement deferral that lowers taxable income back under $394,600
   would restore the full deduction.
@@ -98,8 +98,8 @@ drops taxable income below the 2026 threshold.
 
 **Why this surfaced.**
 
-- Both spouses are pre-RMD and pre-Medicare, and the **$14,000** IRA distribution (Line 4a/4b)
-  confirms pretax IRA balances exist (return-confirmed).
+- The IRA distribution is **$14,000** (Line 4a/4b) (return-confirmed).
+- Both spouses are pre-RMD and pre-Medicare, and that distribution confirms pretax IRA balances exist.
 - The 24% bracket shows **$96,806** of room on the 2025 bracket table before the 32% bracket.
 - On the 2025 figures, the top of the 24% bracket ($394,600) is the same line as the 199A threshold,
   so a 2026 conversion would likely run into both at once.
@@ -117,7 +117,7 @@ threshold, and Devin's 2028 IRMAA tier.
 **Why this surfaced.**
 
 - The HSA deduction is **$2,000** on Schedule 1 Line 13 (return-confirmed).
-- Both spouses are over 55 and each is catch-up-eligible in their own account (return-confirmed).
+- Both spouses are over 55 and each is catch-up-eligible in their own account.
 - Devin's HSA eligibility ends when he enrolls in Medicare in 2027, so the unused capacity has a
   closing window; the exact gap turns on self-only versus family coverage.
 
@@ -132,8 +132,9 @@ catch-up, and when will Devin enroll in Medicare?
 
 - The **$20,000** of charitable giving was made entirely by cash or check (Schedule A Line 11)
   (return-confirmed).
-- Schedule D shows **$40,000** of proceeds against **$20,000** of basis on long-term securities, a 50%
-  embedded gain (return-confirmed).
+- Schedule D shows **$40,000** of proceeds against **$20,000** of basis on long-term securities
+  (return-confirmed).
+- That is a 50% embedded gain.
 - Gifting appreciated long-term shares rather than cash avoids the gain on the donated shares while
   preserving the deduction, and a donor-advised fund lets the household bunch several years of giving
   into one.
