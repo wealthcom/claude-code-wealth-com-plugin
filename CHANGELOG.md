@@ -21,6 +21,10 @@ with the `version` field in `.claude-plugin/plugin.json`, and each release is ta
 
 ### Changed
 
+- **`wealth-federal-tax-insights`** — tightened what *return-confirmed* may mark: only a statement read
+  directly off named return lines. Sums, differences, threshold comparisons and age or eligibility
+  claims are computed and carry no marker. Corrected the reference example to match.
+
 - Revised the two tax Skills:
   - **`wealth-tax-scenarios`** — rewrote `SKILL.md` around an explicit path-selection flow (assumptions
     vs. rolling a filed return forward), a tiered derivation (landmarks → offered line-by-line

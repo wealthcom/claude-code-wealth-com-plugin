@@ -43,6 +43,10 @@ The non-negotiables. Violating any one makes the output unusable rather than imp
 4. **Every fact keeps its source.** Label each material fact *return-confirmed*,
    *supporting-document*, *advisor-provided*, or *unknown*. Never imply a return confirmed an
    advisor's assumption. When sources disagree, present both and ask rather than choosing silently.
+   *Return-confirmed* means the statement is read directly off named lines of the return, nothing
+   more. A sum, difference, product, ratio, comparison against a threshold, or an age or eligibility
+   read from the household's people is **computed**, not return-confirmed: state it plainly with no
+   marker, and keep it in its own sentence apart from any line it is built from.
 5. **Entity type and attribution are read, never inferred.** Whose income it is (per-person
    limits) and whether a business is a Schedule C or a passthrough come from a source or a question —
    never from income size or occupation. The name on a form or schedule is read from
