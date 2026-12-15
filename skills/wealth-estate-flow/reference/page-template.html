@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hartwell estate flow</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1214);--ink:light-dark(#101418,#e8ecee);--ink2:light-dark(#4f585e,#a7b1b6);--rule:light-dark(#e2e6e9,#283035);--panel:light-dark(#f5f7f8,#161b1e);--heirs:light-dark(#156960,#53978e);--family:light-dark(#79aea6,#2e6d64);--tax:light-dark(#894b01,#bf7901);--stx:light-dark(#5e3b10,#cda660);--charity:light-dark(#829061,#c8ceb4);--admin:light-dark(#185ca5,#598bd1);--trib:light-dark(#709092,#c0cdce);--tbar:light-dark(#383b3a,#c9caca);--tipbg:light-dark(#101418,#eef1f2);--tipink:light-dark(#ffffff,#101418)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;margin:0}
+.band{padding-block:clamp(24px,3.5vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.num{font-family:"Source Serif 4",Georgia,serif;font-variant-numeric:lining-nums proportional-nums}
+.top{display:grid;gap:20px;align-items:end}
+@media(min-width:900px){.top{grid-template-columns:minmax(0,1fr) auto}}
+h1{font-size:clamp(28px,3.6vw,44px);line-height:1.08;letter-spacing:-.02em;margin:0 0 12px;font-weight:700;max-width:22em}
+.lede{color:var(--ink2);margin:0;max-width:62ch}
+.seg{display:inline-flex;border:1px solid var(--rule);border-radius:8px;padding:3px;background:var(--panel)}
+.seg button{font:600 14px Inter,system-ui,sans-serif;border:0;background:none;color:var(--ink2);padding:10px 14px;border-radius:6px;cursor:pointer;min-height:44px}
+.seg button[aria-pressed=true]{background:var(--bg);color:var(--ink);box-shadow:0 0 0 1px var(--rule)}
+.seg button:focus-visible{outline:2px solid var(--heirs);outline-offset:2px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule);border-radius:8px;overflow:hidden;margin-top:24px}
+.figs div{background:var(--bg);padding:14px 16px}
+.figs dt{font-size:13px;color:var(--ink2);display:flex;gap:8px;align-items:center}
+.figs dd{margin:4px 0 0;font-size:clamp(24px,2.6vw,30px);line-height:1.1;white-space:nowrap}
+.sw{width:12px;height:12px;border-radius:2px;flex:none;display:inline-block}
+.card{border:1px solid var(--rule);border-radius:10px;padding:clamp(16px,2.4vw,28px)}
+.eyebrow{font-size:13px;color:var(--ink2);margin:0}
+.card h2{font-size:22px;letter-spacing:-.01em;margin:2px 0 6px}
+.note{font-size:14px;color:var(--ink2);margin:0 0 12px}
+.scroll{overflow-x:auto}
+.chart{min-width:820px;position:relative}
+.chart svg{display:block;width:100%;height:auto}
+.hint{display:none;font-size:13px;color:var(--ink2);margin:6px 0 0}
+@media(max-width:760px){.hint{display:block}}
+.rib{transition:fill-opacity .12s}
+@media(prefers-reduced-motion:reduce){.rib{transition:none}}
+.nd{cursor:default;outline:none}
+.nd:focus-visible rect{stroke:var(--ink);stroke-width:2}
+svg text{paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+.hd{font:500 11px Inter,system-ui,sans-serif;letter-spacing:.1em;fill:var(--ink2);text-transform:uppercase}
+.lbl{font-family:Inter,system-ui,sans-serif;fill:var(--ink)}
+.fv{font-family:"Source Serif 4",Georgia,serif;fill:var(--ink)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:13px;margin:12px 0 0;padding:0;list-style:none}
+.legend li{display:flex;gap:8px;align-items:center}
+details{margin-top:14px;font-size:14px}
+summary{cursor:pointer;color:var(--ink2);min-height:32px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-weight:600;color:var(--ink2);font-size:13px}
+td.r,th.r{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+tr.sec td{font-weight:600;padding-top:16px;border-bottom:1px solid var(--ink2)}
+#tip{position:fixed;z-index:10;pointer-events:none;background:var(--tipbg);color:var(--tipink);font-size:13px;line-height:1.4;max-width:260px;padding:9px 11px;border-radius:4px;box-shadow:0 4px 14px rgb(0 0 0/.22)}
+#tip b{font-weight:600}
+#tip .tv{font-family:"Source Serif 4",Georgia,serif;font-size:15px;display:block}
+#tip .ts{opacity:.8}
+.two{display:grid;gap:28px}
+@media(min-width:900px){.two{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}}
+h3{font-size:20px;letter-spacing:-.01em;margin:0 0 10px}
+.drv{margin:0;padding:0;list-style:none;display:grid;gap:14px}
+.drv li{padding-left:14px;border-left:3px solid var(--rule)}
+.drv b{display:block}
+.drv li.k{border-left-color:var(--tax)}
+.drv p{margin:2px 0 0;color:var(--ink2);font-size:15px}
+.lst{margin:0;padding-left:18px;display:grid;gap:8px;font-size:15px}
+.tag{font-size:12px;font-weight:600;color:var(--ink2);border:1px solid var(--rule);border-radius:4px;padding:1px 6px;margin-left:6px;white-space:nowrap}
+.foot{font-size:13px;color:var(--ink2);border-top:1px solid var(--rule)}
+.foot p{margin:0;max-width:90ch}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}}
+</style>
+</head>
+<body>
+
+<div class="band"><div class="wrap">
+  <div class="top">
+    <div>
+      <h1 id="h1"></h1>
+      <p class="lede" id="lede"></p>
+    </div>
+    <div class="seg" role="group" aria-label="Death order">
+      <button id="bA" data-k="A" aria-pressed="true"></button>
+      <button id="bB" data-k="B" aria-pressed="false"></button>
+    </div>
+  </div>
+  <dl class="figs" id="figs"></dl>
+</div></div>
+
+<div class="band" style="padding-top:0"><div class="wrap">
+  <section class="card" aria-labelledby="ct">
+    <p class="eyebrow">Sankey</p>
+    <h2 id="ct"></h2>
+    <p class="note">Ribbon width is proportional to dollars. Hover a node to trace its flows; the thin line is admin at the first death.</p>
+    <div class="scroll"><div class="chart"><svg id="sk" role="img"></svg></div></div>
+    <p class="hint">Scroll sideways to follow the whole flow.</p>
+    <ul class="legend" id="lg"></ul>
+    <details><summary>Show the flows as a table</summary><div class="scroll"><table id="ft"></table></div></details>
+  </section>
+</div></div>
+
+<div class="band" style="padding-top:0"><div class="wrap two">
+  <section>
+    <h3>Stage totals</h3>
+    <div class="scroll"><table id="st"></table></div>
+  </section>
+  <section>
+    <h3>What drives the result</h3>
+    <ul class="drv" id="drv"></ul>
+  </section>
+</div></div>
+
+<div class="band" style="padding-top:0"><div class="wrap two">
+  <section>
+    <h3>Assumptions in these figures</h3>
+    <ol class="lst" id="asm"></ol>
+  </section>
+  <section id="flgSec">
+    <h3>Document flags</h3>
+    <ol class="lst" id="flg"></ol>
+  </section>
+</div></div>
+
+<div class="band" style="padding-top:0" id="ntsBand"><div class="wrap">
+  <section class="card">
+    <h3>How the plan was recorded</h3>
+    <ol class="lst" id="nts"></ol>
+  </section>
+</div></div>
+
+<div class="band foot"><div class="wrap">
+  <p id="src"></p>
+</div></div>
+
+<div id="tip" hidden></div>
+
+<script>
+{
+/* ===== CASE: the only block a new run replaces (plus the <title> line at the top) ===== */
+/* Worked example: a fictional household with illustrative figures. Not a computation. */
+const CASE={
+h1:"Sam and Riley net $32.0M if Alex dies first, $31.9M if Jordan does",
+lede:"Alex and Jordan Hartwell, Illinois, $37.0M modelled with both deaths today. The family trust and the SLAT keep $13M out of the survivor's estate, so tax falls only on what reaches the second death. Alex dying first leaves the children $110,700 more.",
+orders:{A:{first:"Alex",second:"Jordan"},B:{first:"Jordan",second:"Alex"}},
+stateLabel:"IL",
+flows:{
+A:{title:"Money through both deaths, Alex first",columns:["Today","Alex dies","Jordan dies","Where it ends"],total:37000000,summary:"Money flow when Alex dies first",
+nodes:[
+{id:"od",col:0,role:"flow",label:"Alex's estate",sub:"Dies first: own and revocable-trust assets",value:20000000},
+{id:"os",col:0,role:"flow",label:"Jordan's property",sub:"Own and revocable-trust assets",value:12000000},
+{id:"slat",col:0,role:"flow",label:"Alex's SLAT",sub:"Outside both estates; ends at Jordan's death",value:5000000},
+{id:"out",col:1,role:"flow",label:"Outright to Jordan",sub:"Residence by will, retirement accounts by designation",value:4000000},
+{id:"mar",col:1,role:"flow",label:"Marital trust",sub:"QTIP, taxed at Jordan's death",value:7900000},
+{id:"cst",col:1,role:"flow",label:"Family trust",sub:"Exemption-sized; outside Jordan's estate",value:8000000},
+{id:"se",col:2,role:"flow",label:"Jordan's estate",sub:"Dies second",value:23900000},
+{id:"heirs",col:3,role:"heirs",label:"Sam & Riley",sub:"In trust for each, per stirpes",value:32030500},
+{id:"tax",col:3,role:"tax",label:"Federal estate tax",value:3000000},
+{id:"stx",col:3,role:"stateTax",label:"IL estate tax",value:1500000},
+{id:"chy",col:3,role:"charity",label:"Riverside Library",value:250000},
+{id:"adm",col:3,role:"admin",label:"Admin costs",sub:"0.5% at each death",value:219500}],
+links:[
+{source:"od",target:"out",value:4000000},{source:"od",target:"mar",value:7900000},{source:"od",target:"cst",value:8000000},{source:"od",target:"adm",value:100000},
+{source:"os",target:"se",value:12000000},{source:"slat",target:"heirs",value:5000000},
+{source:"out",target:"se",value:4000000},{source:"mar",target:"se",value:7900000},{source:"cst",target:"heirs",value:8000000},
+{source:"se",target:"heirs",value:19030500},{source:"se",target:"tax",value:3000000},{source:"se",target:"stx",value:1500000},{source:"se",target:"chy",value:250000},{source:"se",target:"adm",value:119500}]},
+B:{title:"Money through both deaths, Jordan first",columns:["Today","Jordan dies","Alex dies","Where it ends"],total:37000000,summary:"Money flow when Jordan dies first",
+nodes:[
+{id:"od",col:0,role:"flow",label:"Jordan's estate",sub:"Dies first: own and revocable-trust assets",value:12000000},
+{id:"os",col:0,role:"flow",label:"Alex's property",sub:"Own and revocable-trust assets",value:20000000},
+{id:"slat",col:0,role:"flow",label:"Alex's SLAT",sub:"Outside both estates; ends at Jordan's death",value:5000000},
+{id:"out",col:1,role:"flow",label:"Outright to Alex",sub:"Residence by will, retirement accounts by designation",value:2000000},
+{id:"mar",col:1,role:"flow",label:"Marital trust",sub:"QTIP, taxed at Alex's death",value:2040000},
+{id:"cst",col:1,role:"flow",label:"Family trust",sub:"Exemption-sized; outside Alex's estate",value:7900000},
+{id:"se",col:2,role:"flow",label:"Alex's estate",sub:"Dies second",value:24040000},
+{id:"heirs",col:3,role:"heirs",label:"Sam & Riley",sub:"In trust for each, per stirpes",value:31919800},
+{id:"tax",col:3,role:"tax",label:"Federal estate tax",value:3100000},
+{id:"stx",col:3,role:"stateTax",label:"IL estate tax",value:1550000},
+{id:"chy",col:3,role:"charity",label:"Riverside Library",value:250000},
+{id:"adm",col:3,role:"admin",label:"Admin costs",sub:"0.5% at each death",value:180200}],
+links:[
+{source:"od",target:"out",value:2000000},{source:"od",target:"mar",value:2040000},{source:"od",target:"cst",value:7900000},{source:"od",target:"adm",value:60000},
+{source:"os",target:"se",value:20000000},{source:"slat",target:"heirs",value:5000000},
+{source:"out",target:"se",value:2000000},{source:"mar",target:"se",value:2040000},{source:"cst",target:"heirs",value:7900000},
+{source:"se",target:"heirs",value:19019800},{source:"se",target:"tax",value:3100000},{source:"se",target:"stx",value:1550000},{source:"se",target:"chy",value:250000},{source:"se",target:"adm",value:120200}]}},
+stages:[["sec","First death"],["Decedent","Alex","Jordan"],["Gross estate",20000000,12000000],["Outside the estate, passing now",0,0],["Taxable estate",8000000,7900000],["Admin costs",100000,60000],["Federal estate tax",0,0],["IL estate tax",0,0],["Outright to spouse",4000000,2000000],["Marital trust (QTIP)",7900000,2040000],["Family trust",8000000,7900000],["To heirs now",0,0],
+["sec","Second death"],["Decedent","Jordan","Alex"],["Gross estate",23900000,24040000],["Outside the estate",13000000,12900000],["Taxable estate",22030500,22119800],["Admin costs",119500,120200],["Federal estate tax",3000000,3100000],["IL estate tax",1500000,1550000],["To heirs",32030500,31919800],
+["sec","Both deaths"],["Taxes and costs",4719500,4830200],["Net to heirs",32030500,31919800]],
+drivers:[
+{key:true,title:"Exemption used is not confirmed",text:"No prior taxable gifts are recorded for either spouse, so each first death funds the family trust in full. Any exemption already used would shrink the family trust and move that amount into the survivor's taxed estate. This is the input to confirm first."},
+{key:true,title:"The family trust and the SLAT stay out of the second estate",text:"About $13M passes to the children outside the survivor's estate in either order: the exemption-sized family trust and the SLAT, which ends at Jordan's death (Art. 6.2)."},
+{key:false,title:"Who dies first moves $110,700",text:"Alex's larger estate funds a larger family trust when Alex dies first, so less reaches the second estate and less is taxed there."},
+{key:false,title:"The library gift is paid at the second death",text:"$250,000 to Riverside Library under the survivor's trust (§4.3), deducted before tax in either order."}],
+assumptions:[
+{text:"Each retirement account names the other spouse as primary, the children as contingent",tag:"your answer"},
+{text:"Family trust sized to the remaining federal exemption",tag:"your answer"},
+{text:"No prior taxable gifts by either spouse",tag:"default"},
+{text:"Administration costs 0.5% at each death",tag:"default"},
+{text:"Portability elected",tag:"default"},
+{text:"No state add-back of lifetime gifts: the SLAT was funded more than three years before a death today"},
+{text:"Sam and Riley are living and take equally"}],
+flags:[
+{lead:"Unsigned copy.",text:"The SLAT's signature page on file is blank. Modelled as executed; if it was never signed, an earlier instrument or intestacy controls."},
+{lead:"Asset not on the balance sheet.",text:"Jordan's trust names a vacation home on its Schedule A that the balance sheet doesn't list. Not modelled; worth confirming whether it was sold or retitled."}],
+notes:[],
+source:"Source: Wealth.com estate flow on the plan of record, both deaths valued today. Balance sheet values as of the latest statement. Client: Alex Hartwell. Fictional example."
+};
+/* ===== end CASE ===== */
+
+const D=CASE.flows,ST=CASE.stages;
+const COLOR={heirs:"--heirs",family:"--family",tax:"--tax",stateTax:"--stx",charity:"--charity",admin:"--admin"};
+const legendOf=n=>({heirs:"To "+n.label,family:"To "+n.label,tax:"Federal estate tax",stateTax:CASE.stateLabel+" estate tax",charity:"Charity",admin:"Administration costs"}[n.role]||n.label);
+const W=1000,TOP=34,PLOT_H=430,NW=14,GAP=22,CX=[170,420,640,806],MINGAP=38,MIDROOM=30;
+const fmt=v=>{const s=v<0?"−":"";v=Math.abs(v);return s+(v>=1e6?"$"+(v/1e6).toFixed(1)+"M":"$"+Math.round(v).toLocaleString("en-US"))};
+const full=v=>(v<0?"−":"")+"$"+Math.round(Math.abs(v)).toLocaleString("en-US");
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const f2=n=>Math.round(n*100)/100;
+const slug=s=>String(s).toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")+"-first";
+const cv=document.createElement("canvas").getContext("2d");
+const fit=(t,font,max)=>{cv.font=font;if(cv.measureText(t).width<=max)return t;let s=t;while(s.length>1&&cv.measureText(s+"…").width>max)s=s.slice(0,-1);return s.trimEnd()+"…"};
+const fillOf=n=>n.role==="flow"?"var(--tbar)":"var("+COLOR[n.role]+")";
+
+function layout(d){
+  const nodes=d.nodes.filter(n=>n.value>0.5).map(n=>({...n}));
+  const by=Object.fromEntries(nodes.map(n=>[n.id,n]));
+  const links=d.links.filter(l=>l.value>0.5&&by[l.source]&&by[l.target]).map(l=>({...l,s:by[l.source],t:by[l.target]}));
+  const cols=[0,1,2,3].map(c=>nodes.filter(n=>n.col===c));
+  const maxN=Math.max(...cols.map(c=>c.length));
+  const maxSum=Math.max(...cols.map(c=>c.reduce((a,n)=>a+n.value,0)));
+  const k=(PLOT_H-GAP*(maxN-1))/maxSum;
+  cols.forEach((c,ci)=>{
+    const hs=c.map(n=>Math.max(2,n.value*k));
+    const used=hs.reduce((a,b)=>a+b,0)+GAP*Math.max(0,c.length-1);
+    let y=(ci===0||ci===3)?TOP:TOP+Math.max(MIDROOM,(PLOT_H-used)/2);
+    c.forEach((n,i)=>{n.x=CX[ci];n.y=y;n.h=hs[i];y+=hs[i]+GAP});
+  });
+  nodes.forEach(n=>{let o=0;links.filter(l=>l.s===n).sort((a,b)=>a.t.y-b.t.y).forEach(l=>{const w=l.value*k;l.y0=n.y+o+w/2;o+=w})});
+  nodes.forEach(n=>{let o=0;links.filter(l=>l.t===n).sort((a,b)=>a.y0-b.y0).forEach(l=>{const w=l.value*k;l.y1=n.y+o+w/2;o+=w})});
+  links.forEach(l=>{const x0=l.s.x+NW,x1=l.t.x,xm=(x0+x1)/2,h=Math.max(1.5,l.value*k)/2,a=f2(l.y0-h),b=f2(l.y1-h),c=f2(l.y1+h),e=f2(l.y0+h);
+    l.d=`M${x0},${a}C${xm},${a} ${xm},${b} ${x1},${b}L${x1},${c}C${xm},${c} ${xm},${e} ${x0},${e}Z`;
+    l.op=l.t.role==="flow"?0.3:0.5;});
+  [0,3].forEach(ci=>{let p=-1e9;cols[ci].forEach(n=>{n.ly=Math.max(n.y+Math.min(n.h/2,26)+4,p+MINGAP);p=n.ly})});
+  const outer=[...cols[0],...cols[3]].map(n=>n.ly+30),mid=[...cols[1],...cols[2]].map(n=>n.y+n.h+8);
+  const H=Math.max(TOP+PLOT_H+20,...outer,...mid);
+  return {nodes,links,cols,k,H};
+}
+
+const svg=document.getElementById("sk"),tip=document.getElementById("tip");
+let cur="A",L=null;
+
+function draw(){
+  const d=D[cur];L=layout(d);
+  const heads=d.columns.map((c,i)=>`<text class="hd" x="${CX[i]+NW/2}" y="14" text-anchor="middle">${esc(c)}</text>`).join("");
+  const ribs=L.links.map((l,i)=>`<path class="rib" data-l="${i}" d="${l.d}" style="fill:${l.t.role==="flow"?"var(--trib)":"var("+COLOR[l.t.role]+")"};fill-opacity:${l.op}"></path>`).join("");
+  const nameF="600 14px Inter,system-ui,sans-serif";
+  const bars=L.nodes.map(n=>{
+    let lab="";
+    if(n.col===0){const t=fit(n.label,nameF,n.x-14);lab=`<text class="lbl" x="${n.x-10}" y="${f2(n.ly-5)}" text-anchor="end" font-size="14" font-weight="600">${esc(t)}</text><text class="fv" x="${n.x-10}" y="${f2(n.ly+13)}" text-anchor="end" font-size="15">${fmt(n.value)}</text>`}
+    else if(n.col===3){const x=n.x+NW+12,t=fit(n.label,nameF,W-x-4);
+      const lead=(n.ly-12>n.y+n.h)?`<path d="M${n.x+NW},${f2(n.y+n.h/2)}H${n.x+NW+4}L${x-3},${f2(n.ly-9)}" fill="none" style="stroke:var(--ink2)" stroke-width="1"></path>`:"";
+      lab=`${lead}<text class="lbl" x="${x}" y="${f2(n.ly-5)}" font-size="14" font-weight="600">${esc(t)}</text><text class="fv" x="${x}" y="${f2(n.ly+13)}" font-size="15">${fmt(n.value)}</text>`}
+    else if(n.col===2){lab=`<text class="lbl" x="${n.x+NW/2}" y="${f2(n.y-24)}" text-anchor="middle" font-size="13" font-weight="600">${esc(n.label)}</text><text class="fv" x="${n.x+NW/2}" y="${f2(n.y-8)}" text-anchor="middle" font-size="14">${fmt(n.value)}</text>`}
+    else{lab=`<text x="${n.x+NW/2}" y="${f2(n.y-7)}" text-anchor="middle" font-size="13"><tspan class="lbl" font-weight="600">${esc(n.label)}</tspan><tspan class="fv" dx="5">${fmt(n.value)}</tspan></text>`}
+    return `<g class="nd" data-n="${n.id}" tabindex="0" aria-label="${esc(n.label+", "+full(n.value))}"><rect x="${n.x}" y="${f2(n.y)}" width="${NW}" height="${f2(n.h)}" rx="2" style="fill:${fillOf(n)}"></rect>${lab}</g>`;
+  }).join("");
+  svg.setAttribute("viewBox",`0 0 ${W} ${f2(L.H)}`);
+  svg.innerHTML=heads+ribs+bars;
+  const outs=L.cols[3];
+  const say={tax:"federal estate tax",stateTax:CASE.stateLabel+" estate tax",charity:"to charity"};
+  svg.setAttribute("aria-label",d.summary+": "+outs.filter(n=>n.role!=="admin").map(n=>fmt(n.value)+" "+(say[n.role]||"to "+n.label)).join(", "));
+  document.getElementById("ct").textContent=d.title;
+  document.getElementById("lg").innerHTML=outs.map(n=>`<li><span class="sw" style="background:var(${COLOR[n.role]})"></span>${esc(legendOf(n))}</li>`).join("")+`<li><span class="sw" style="background:var(--trib)"></span>Passing between estates and trusts</li>`;
+  document.getElementById("figs").innerHTML=outs.map(n=>`<div><dt><span class="sw" style="background:var(${COLOR[n.role]})"></span>${esc(n.label)}</dt><dd class="num" title="${full(n.value)}">${fmt(n.value)}</dd></div>`).join("");
+  document.getElementById("ft").innerHTML=`<thead><tr><th>From</th><th>To</th><th class="r">Amount</th><th class="r">Share</th></tr></thead><tbody>`+L.links.map(l=>`<tr><td>${esc(l.s.label)}</td><td>${esc(l.t.label)}</td><td class="r num">${full(l.value)}</td><td class="r">${(l.value/d.total*100).toFixed(1)}%</td></tr>`).join("")+`</tbody>`;
+}
+
+function hi(id){svg.querySelectorAll(".rib").forEach(p=>{const l=L.links[+p.dataset.l];p.style.fillOpacity=(id==null||l.s.id===id||l.t.id===id)?l.op:0.07})}
+function showTip(html,x,y){tip.innerHTML=html;tip.hidden=false;const r=tip.getBoundingClientRect();let L2=x+14,T=y+14;if(L2+r.width>innerWidth-8)L2=x-14-r.width;if(T+r.height>innerHeight-8)T=y-14-r.height;tip.style.left=Math.max(8,L2)+"px";tip.style.top=Math.max(8,T)+"px"}
+const nodeTip=n=>`<b>${esc(n.label)}</b><span class="tv">${full(n.value)}</span>${n.sub?`<span class="ts">${esc(n.sub)}</span>`:""}`;
+const linkTip=l=>`<b>${esc(l.s.label)} → ${esc(l.t.label)}</b><span class="tv">${full(l.value)}</span><span class="ts">${(l.value/D[cur].total*100).toFixed(1)}% of everything modelled</span>`;
+svg.addEventListener("pointermove",e=>{
+  const ng=e.target.closest("[data-n]"),lp=e.target.closest("[data-l]");
+  if(ng){const n=L.nodes.find(x=>x.id===ng.dataset.n);hi(n.id);showTip(nodeTip(n),e.clientX,e.clientY)}
+  else if(lp){showTip(linkTip(L.links[+lp.dataset.l]),e.clientX,e.clientY)}
+  else tip.hidden=true;
+});
+svg.addEventListener("pointerleave",()=>{hi(null);tip.hidden=true});
+svg.addEventListener("focusin",e=>{const ng=e.target.closest("[data-n]");if(!ng)return;const n=L.nodes.find(x=>x.id===ng.dataset.n);hi(n.id);const r=ng.querySelector("rect").getBoundingClientRect();showTip(nodeTip(n),r.right,r.top)});
+svg.addEventListener("focusout",()=>{hi(null);tip.hidden=true});
+
+document.getElementById("h1").textContent=CASE.h1;
+document.getElementById("lede").textContent=CASE.lede;
+document.getElementById("bA").textContent=CASE.orders.A.first+" dies first";
+document.getElementById("bB").textContent=CASE.orders.B.first+" dies first";
+document.getElementById("st").innerHTML=`<thead><tr><th>Figure</th><th class="r">${esc(CASE.orders.A.first)} first</th><th class="r">${esc(CASE.orders.B.first)} first</th></tr></thead><tbody>`+ST.map(r=>r[0]==="sec"?`<tr class="sec"><td colspan="3">${esc(r[1])}</td></tr>`:`<tr><td>${esc(r[0])}</td><td class="r num">${typeof r[1]==="number"?full(r[1]):esc(r[1])}</td><td class="r num">${typeof r[2]==="number"?full(r[2]):esc(r[2])}</td></tr>`).join("")+`</tbody>`;
+document.getElementById("drv").innerHTML=CASE.drivers.map(x=>`<li${x.key?' class="k"':""}><b>${esc(x.title)}</b><p>${esc(x.text)}</p></li>`).join("");
+document.getElementById("asm").innerHTML=CASE.assumptions.map(x=>`<li>${esc(x.text)}${x.tag?`<span class="tag">${esc(x.tag)}</span>`:""}</li>`).join("");
+document.getElementById("flg").innerHTML=CASE.flags.map(x=>`<li><b>${esc(x.lead)}</b> ${esc(x.text)}</li>`).join("");
+document.getElementById("flgSec").hidden=!CASE.flags.length;
+document.getElementById("nts").innerHTML=CASE.notes.map(x=>`<li>${esc(x)}</li>`).join("");
+document.getElementById("ntsBand").hidden=!CASE.notes.length;
+document.getElementById("src").textContent=CASE.source;
+
+const HASH={A:"#"+slug(CASE.orders.A.first),B:"#"+slug(CASE.orders.B.first)};
+function setOrder(k,push){cur=k;document.querySelectorAll(".seg button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.k===k)));draw();if(push){try{history.replaceState(null,"",HASH[k])}catch(e){}}}
+document.querySelectorAll(".seg button").forEach(b=>b.addEventListener("click",()=>setOrder(b.dataset.k,true)));
+const fromHash=()=>location.hash===HASH.B?"B":"A";
+addEventListener("hashchange",()=>setOrder(fromHash(),false));
+setOrder(fromHash(),false);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(draw);
+}
+</script>
+</body>
+</html>
