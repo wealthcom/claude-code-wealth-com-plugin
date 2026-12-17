@@ -101,6 +101,9 @@ node and link, the stage table rows, and the written sections. Then check the mo
 - Every node in columns 1 to 3: its incoming links sum to its value, to the cent
 - Every link's source and target is a node in that order
 - Column 0 and column 3 each sum to total
+- The se -> heirs link is within $1 of the figure page-data.md compares it with. The residual
+  makes every node balance by construction, so this is the only check that catches a wrong
+  heirs figure
 ```
 
 A failure means the mapping is wrong, not the tool's figures: fix the mapping.
