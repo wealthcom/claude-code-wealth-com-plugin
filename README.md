@@ -2,7 +2,7 @@
 
 This repository provides an official Claude Code and Cowork plugin that bundles:
 
-- **Seven Skills** for financial advisors working estate planning, balance sheet, and tax cases
+- **Eight Skills** for financial advisors working estate planning, balance sheet, and tax cases
 - The **Wealth.com MCP Server**, which gives Claude secure access to a household's live client data — estate documents, balance sheet, and filed tax returns
 
 This plugin allows Claude Code and Cowork users to install everything — Skills + MCP server — with **one click**.
@@ -13,7 +13,7 @@ This plugin allows Claude Code and Cowork users to install everything — Skills
 
 ### ✅ Fully packaged estate, balance sheet, and tax Skills
 
-Seven Skills for advisors working a household's file:
+Eight Skills for advisors working a household's file:
 
 **Estate**
 
@@ -22,6 +22,7 @@ Seven Skills for advisors working a household's file:
 | `wealth-estate-client-brief` | Orient on a household: who the client is, and what's on file for them |
 | `wealth-estate-document-deep-dive` | Go deep on one estate document: its executive summary, disposition diagram, flagged observations, and follow-up questions about its own terms |
 | `wealth-estate-document-intake` | File a new document to a client's record and have it read |
+| `wealth-estate-flow` | Run a household's estate flow for both death orders and present it as one consistent page: a money-flow chart through both deaths, stage totals, what drives the result, the assumptions behind the figures, and document flags |
 
 **Balance sheet**
 
@@ -55,6 +56,7 @@ This provides Claude with tools to:
 - Read a client's filed federal and state tax returns
 - Model a tax scenario for a year that hasn't been filed
 - Upload and extract a new estate document
+- Run a household's estate flow for both death orders
 
 ### 🔒 Data boundary
 

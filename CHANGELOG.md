@@ -9,6 +9,15 @@ with the `version` field in `.claude-plugin/plugin.json`, and each release is ta
 
 ### Added
 
+- **`wealth-estate-flow`** — a new estate Skill that runs a household's estate flow for both death
+  orders and presents it the same way every time: one page with a four-column money-flow chart
+  through both deaths, stage totals, what drives the result, the assumptions behind the figures and
+  document flags, plus a short written summary. It asks once for every fact the computation must not
+  assume, names every default the figures rest on, and takes every figure from the estate tools.
+  Ships `SKILL.md`, `reference/page-template.html` (the page, filled with a fictional worked
+  example), `reference/page-data.md` (how each figure maps onto the page) and
+  `examples/estate-flow-run.md`.
+
 - **`wealth-tax-insights`** — a new tax Skill that runs a structured review pass over a filed
   return and surfaces the gaps and planning opportunities worth a client conversation: anomalies
   where the return doesn't tie to itself, deductions and elections that are expected but absent,
