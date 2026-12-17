@@ -56,7 +56,7 @@ Take the column-0 values from what the answer reports as each person's and each 
 - `se` → `tax`, `stx`, `adm` and `chy` for the `SECOND` figures, and `se` → each named second-death recipient other than the heirs.
 - `se` → `heirs` is the **residual**: `se` minus its other outflows. Check that it is within $1 of `SECOND.netToHeirs` less the outside-trust amounts and the other recipients, then use the residual so money balances to the cent. If it is further off than $1, the mapping is wrong: recheck it rather than forcing it.
 
-Then run `node scripts/validate.js <page.html>`. It must print `PASS`.
+Then do the money check in SKILL.md Step 5: every node balances to the cent, and columns 0 and 3 each sum to `total`, in both orders.
 
 ## The stage table (`stages`)
 

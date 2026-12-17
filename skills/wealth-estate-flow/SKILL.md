@@ -29,7 +29,7 @@ Read this before anything else.
 2. **Find the plan**: `estate_get_estate_overview`. No plan yet → `estate_import_platform_household`.
 3. **Ask once** for the facts the computation must not assume; record the answers.
 4. **Compute both orders**: `estate_compute_estate_flow` with `detail: "RECIPIENTS"`, once per first-to-die.
-5. **Build the page data** per [reference/page-data.md](reference/page-data.md), and run [scripts/validate.js](scripts/validate.js).
+5. **Build the page data** per [reference/page-data.md](reference/page-data.md), and check that the money balances.
 6. **Write the page** from the template, and **reply** in the shape below.
 
 ## Workflow
@@ -94,15 +94,16 @@ questions) for every fact the computation must not assume and the plan doesn't a
 ### Step 5 — Build the page data
 
 Follow [reference/page-data.md](reference/page-data.md) exactly: which stage figure feeds each chart
-node and link, the stage table rows, and the written sections. Then run the money check:
+node and link, the stage table rows, and the written sections. Then check the money, in both orders:
 
 ```
-node scripts/validate.js <page.html>
+- Every node in columns 0 to 2: its outgoing links sum to its value, to the cent
+- Every node in columns 1 to 3: its incoming links sum to its value, to the cent
+- Every link's source and target is a node in that order
+- Column 0 and column 3 each sum to total
 ```
 
-It must print `PASS`. Where the host can't run Node, check by hand that every node balances and
-that columns 0 and 3 each sum to `total`, in both orders. A failure means the mapping is wrong, not
-the tool's figures: fix the mapping.
+A failure means the mapping is wrong, not the tool's figures: fix the mapping.
 
 ### Step 6 — Write the page
 

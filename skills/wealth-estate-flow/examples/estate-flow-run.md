@@ -45,8 +45,8 @@ designations are not recorded; administration cost and portability are defaulted
 both. `needToConfirm` lists prior taxable gifts ($0 default), administration cost and portability.
 
 **Page data:** built per `reference/page-data.md` — the `CASE` block in
-`reference/page-template.html` is exactly this run. `node scripts/validate.js hartwell-estate-flow.html`
-prints `PASS`.
+`reference/page-template.html` is exactly this run. Every node balances to the cent and columns 0
+and 3 each sum to $37,000,000, in both orders.
 
 **Answer:**
 
@@ -74,7 +74,7 @@ prints `PASS`.
 - both orders computed from the saved plan, with `detail: "RECIPIENTS"` and no what-if rows
 - the `h1` figures equal the two `heirs` node values, and the stated gap is their difference
 - every default from `needToConfirm` named in the reply and tagged on the page
-- the validator prints `PASS` before the page is written
+- the money check passes in both orders before the page is written
 - exactly one closing question
 
 **MUST NOT:**
